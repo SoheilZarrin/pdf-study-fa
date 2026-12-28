@@ -1,0 +1,17 @@
+{
+  "title": "Present value",
+  "depth": "doctoral",
+  "intro": {
+    "about": "This short sample teaches how to compare payments made at different dates.",
+    "use": "Read the derivation, use the simulation, then solve the exercise with the hints.",
+    "path": [
+      {
+        "title": "Present value",
+        "text": "Compounding, discounting, the effect of the rate and the limits of a constant rate.",
+        "lessons": [
+          1
+        ]
+      }
+    ]
+  }
+}

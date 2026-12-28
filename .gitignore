@@ -1,0 +1,21 @@
+.venv/
+.marker/
+.marker-output/
+runs/
+input/*
+!input/.gitkeep
+__pycache__/
+
+output/
+archive/
+.backup/
+dist/
+
+# Books, guides made from them and local tools stay on this computer.
+# Of the skills in .claude, only the pointer to this skill is published.
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/pdf-study-fa/
+.env
+*.log

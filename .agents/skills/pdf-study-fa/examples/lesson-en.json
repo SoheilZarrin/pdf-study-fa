@@ -1,0 +1,275 @@
+{
+  "number": 1,
+  "title": "Present value",
+  "summary": "Present value is the amount to set aside today so that, at a given rate, it grows to a stated future amount.",
+  "blocks": [
+    {
+      "heading": "Comparing at a common date",
+      "layer": "intuition",
+      "origin": "source",
+      "text": "Suppose one offer pays today and another pays a year from today. Compare them at a common date. If the reference date is today, ask how much money set aside today would grow to exactly the promised payment on its due date. The answer is the [[Present Value, PV]]. The [[Discount Rate]] is the rate used for that conversion.\n\nWe consider one known payment. First we write a rule for growth, invert the rule to derive discounting, then examine how the horizon and the rate change the result.",
+      "evidence": [
+        "p0001-b001"
+      ],
+      "topics": [
+        "equivalence"
+      ]
+    },
+    {
+      "heading": "Prerequisites, notation, and assumptions",
+      "layer": "technical",
+      "origin": "source",
+      "text": "Assume a certain payment of [[Future Value, FV]] at the end of period \\(n\\). The compound rate \\(r\\) is constant across periods and must use the same time unit as \\(n\\). The requirement \\(r>-1\\) keeps the accumulation factor positive.\n\nThe compounding frequency defines a period. Enter 10 percent as 0.10. At the end of the first period, the original balance remains and another 0.10 times that balance is added. The one-period growth factor is therefore 1.10. With a monthly rate, count the horizon in months.",
+      "latex": "PV = \\frac{FV}{(1+r)^n}, \\quad r>-1",
+      "evidence": [
+        "p0001-b001",
+        "p0002-b001"
+      ],
+      "technical_role": "foundations",
+      "topics": [
+        "equivalence",
+        "discounting"
+      ]
+    },
+    {
+      "heading": "From compounding to discounting and rate sensitivity",
+      "layer": "technical",
+      "origin": "explanation",
+      "technical_role": "reasoning",
+      "text": "Derive the main relation from equivalent payment amounts at a common date, then vary the rate holding the future amount and horizon fixed.",
+      "evidence": [
+        "p0002-b001"
+      ],
+      "steps": [
+        {
+          "text": "Start from PV. After period one, the balance is PV times the growth factor. In period two the new balance is multiplied by that factor again, and period-one interest also earns interest. With a constant rate, there are n copies of the factor after n periods.",
+          "latex": "FV = PV (1+r)^n"
+        },
+        {
+          "text": "The positive accumulation factor can be divided out. The [[Discount Factor]] is its reciprocal.",
+          "latex": "PV=FV (1+r)^{-n}"
+        },
+        {
+          "text": "Hold the future payment and horizon fixed. If both are positive, the derivative with respect to the rate is negative.",
+          "latex": "\\frac{\\partial PV}{\\partial r}=-n FV(1+r)^{-n-1}<0"
+        }
+      ],
+      "topics": [
+        "discounting"
+      ]
+    },
+    {
+      "heading": "From the formula to a decision",
+      "layer": "intuition",
+      "origin": "example",
+      "text": "Suppose you receive 110 euros in a year and the fixed annual rate is 10 percent. An initial 100 euros grows to 110 euros over one year, so 100 euros is the present value.\n\nNow suppose the first offer pays 103 euros today and the second pays 110 euros after one year. At 10 percent, the second is worth 100 euros today. If both payments are certain and other terms are the same, the 103-euro offer is worth 3 euros more today. The same comparison works one year from now. Today's 103 euros grow to 113.30 euros, yielding a difference of 3.30 euros on that date.",
+      "evidence": [
+        "p0001-b001",
+        "p0002-b001"
+      ]
+    },
+    {
+      "heading": "Why the gap between the curves depends on time",
+      "origin": "explanation",
+      "layer": "technical",
+      "topics": [
+        "sensitivity"
+      ],
+      "evidence": [
+        "p0002-b001",
+        "p0004-b002",
+        "p0004-b003",
+        "p0004-b004",
+        "p0004-b005",
+        "p0004-b006",
+        "p0004-b007",
+        "p0004-b008",
+        "p0004-b009",
+        "p0004-b010",
+        "p0004-b011",
+        "p0004-b012",
+        "p0004-b013",
+        "p0004-b014",
+        "p0004-f01"
+      ],
+      "text": "The horizontal axis measures years, and the vertical axis measures present value in euros. Both curves discount the same 100-euro receipt. At a horizon of zero the growth factor is one and both curves start at 100. At every positive horizon the 10 percent rate gives a larger growth factor, so its present value curve is lower.\n\nAt four years, the present value at 5 percent is about 82.27 euros. At 10 percent it is about 68.30 euros. The growth-factor difference comes into the calculation again each year. Read the gap at a specified horizon from the figure. Use the equation or the simulation below for numerical values.",
+      "figures": [
+        {
+          "figure_id": "p0004-f01",
+          "caption": "Present value of 100 euros at different horizons and fixed annual rates of 5 and 10 percent"
+        }
+      ],
+      "simulation": {
+        "title": "How rate and time change present value",
+        "activity": "Before you choose \"Payment today\", predict the value of both curves at year zero. Then return to the base case and note the gap. Predict what doubling the future payment does to the gap, and check with the third scenario.",
+        "interpretation": "At year zero both values equal the future payment. At year four the higher rate gives a lower present value. Doubling the future payment doubles both present values and the gap between them, because the formula is linear in the future payment.",
+        "axis_label": "Horizon (years)",
+        "value_label": "Present value (euros)",
+        "axis": {
+          "name": "n",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": 4
+        },
+        "discrete": true,
+        "controls": [
+          {
+            "name": "fv",
+            "label": "Future payment (euros)",
+            "min": 50,
+            "max": 300,
+            "step": 10,
+            "default": 100
+          },
+          {
+            "name": "r",
+            "label": "First rate (annual percent)",
+            "min": 0,
+            "max": 25,
+            "step": 0.5,
+            "default": 5
+          },
+          {
+            "name": "s",
+            "label": "Second rate (annual percent)",
+            "min": 0,
+            "max": 25,
+            "step": 0.5,
+            "default": 10
+          }
+        ],
+        "series": [
+          {
+            "label": "Present value at the first rate",
+            "formula": "fv / (1 + r / 100) ** n"
+          },
+          {
+            "label": "Present value at the second rate",
+            "formula": "fv / (1 + s / 100) ** n"
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Gap between the two values (euros)",
+            "formula": "fv / (1 + r / 100) ** n - fv / (1 + s / 100) ** n"
+          },
+          {
+            "label": "Growth factor at the second rate",
+            "formula": "(1 + s / 100) ** n"
+          }
+        ],
+        "presets": [
+          {
+            "label": "Base case",
+            "values": {
+              "n": 4,
+              "fv": 100,
+              "r": 5,
+              "s": 10
+            }
+          },
+          {
+            "label": "Payment today",
+            "values": {
+              "n": 0,
+              "fv": 100,
+              "r": 5,
+              "s": 10
+            }
+          },
+          {
+            "label": "Double payment",
+            "values": {
+              "n": 4,
+              "fv": 200,
+              "r": 5,
+              "s": 10
+            }
+          }
+        ]
+      },
+      "tables": [
+        {
+          "caption": "Comparing present value by rate and horizon",
+          "headers": [
+            "Horizon (years)",
+            "Present value at 5% (euros)",
+            "Present value at 10% (euros)"
+          ],
+          "rows": [
+            [
+              "0",
+              "100",
+              "100"
+            ],
+            [
+              "4",
+              "82.27",
+              "68.30"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Limits of the constant-rate assumption",
+      "layer": "technical",
+      "origin": "explanation",
+      "technical_role": "limits",
+      "text": "If rates change by period, the accumulation factor is the product of the period-specific factors. In general, substituting the arithmetic mean rate does not produce the correct present value. A zero horizon makes rate sensitivity zero.\n\nOver two periods, swapping the order of the rates leaves the final balance unchanged because the factors are multiplied. The order does matter for the balance at the end of year one. An equivalent constant rate comes from equating the accumulation factors. With two periods, the equivalent constant factor is the square root of the product of the two growth factors.",
+      "evidence": [
+        "p0002-b001"
+      ],
+      "latex": "PV=\\frac{FV}{\\prod_{t=1}^{n}(1+r_t)}"
+    }
+  ],
+  "traps": [
+    "Avoid applying an annual rate directly to a number of months."
+  ],
+  "profile": "methods",
+  "objectives": [
+    "Derive discounting from the compounding equation.",
+    "Infer the sign of rate sensitivity from the domain of the model."
+  ],
+  "glossary": [
+    {
+      "fa": "Present Value (PV)",
+      "en": "Present Value (PV)",
+      "definition": "The amount at the reference date equivalent to a future payment under a specified rate and horizon."
+    },
+    {
+      "fa": "Discount Rate",
+      "en": "Discount Rate",
+      "definition": "The per-period rate used to convert a future cash flow to the reference date."
+    },
+    {
+      "fa": "Discount Factor",
+      "en": "Discount Factor",
+      "definition": "The multiplier that turns a future cash flow into its present equivalent."
+    }
+  ],
+  "exercises": [
+    {
+      "prompt": "What amount today equals 115.5 euros in two years if the first annual rate is 10 percent and the second is 5 percent? Compare the answer with discounting at the arithmetic mean rate.",
+      "solution": [
+        {
+          "text": "At the actual rates, the initial amount grows by factors of 1.10 and 1.05 in succession.",
+          "latex": "PV=\\frac{115.5}{(1.10)(1.05)}=100"
+        },
+        {
+          "text": "The arithmetic mean rate is 7.5 percent. Its squared growth factor is 1.155625, giving about 99.95 euros. The difference comes from multiplying period-specific growth factors.",
+          "latex": "\\frac{115.5}{(1.075)^2}\\approx 99.95"
+        }
+      ],
+      "evidence": [
+        "p0003-b002"
+      ],
+      "id": "ex-1",
+      "hints": [
+        "Ask what one euro set aside today becomes after two years when the rate changes after the first year.",
+        "Multiply the two growth factors, then divide the future receipt by the product."
+      ]
+    }
+  ]
+}

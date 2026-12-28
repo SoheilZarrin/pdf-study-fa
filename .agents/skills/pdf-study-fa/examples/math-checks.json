@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "lesson": 1,
+      "claim": "the discounted amount grows to the future payment",
+      "kind": "identity",
+      "left": "f*(1+r)**(-n)*(1+r)**n",
+      "right": "f",
+      "positive": [
+        "f",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "lesson": 1,
+      "claim": "exercise value at the actual rates",
+      "kind": "numeric",
+      "expression": "115.5/(1.10*1.05)",
+      "expected": 100,
+      "tolerance": 1e-09
+    },
+    {
+      "lesson": 1,
+      "block": 4,
+      "claim": "value at the first rate",
+      "kind": "simulation",
+      "group": "series",
+      "index": 0,
+      "equals": "fv*exp(-n*log(1+r/100))"
+    },
+    {
+      "lesson": 1,
+      "block": 4,
+      "claim": "value at the second rate",
+      "kind": "simulation",
+      "group": "series",
+      "index": 1,
+      "equals": "fv*exp(-n*log(1+s/100))"
+    },
+    {
+      "lesson": 1,
+      "block": 4,
+      "claim": "gap",
+      "kind": "simulation",
+      "group": "readouts",
+      "index": 0,
+      "equals": "fv*(exp(-n*log(1+r/100))-exp(-n*log(1+s/100)))"
+    }
+  ]
+}
